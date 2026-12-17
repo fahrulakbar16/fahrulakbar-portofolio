@@ -79,30 +79,51 @@ const projects: Project[] = [
   },
 ];
 
+/* Condensed from "Pengalaman Kerja" in the CV; the puskesmas work comes from the portfolio PDF. */
 const experience = [
   {
     period: "Apr 2025 – Des 2026",
     role: "Fullstack Developer",
     company: "PT Mahakarya Inovasi Bangsa",
-    body: "Sistem puskesmas & RME dengan bridging BPJS, PCare, SATUSEHAT; sistem manajemen perusahaan; Google OAuth.",
+    points: [
+      "Membangun sistem manajemen perusahaan dan sistem informasi puskesmas secara end-to-end, dari analisis kebutuhan bisnis hingga rilis.",
+      "Mengembangkan fitur inti back-end Laravel, RESTful API untuk integrasi aplikasi mobile, dan antarmuka responsif dengan Vue.js.",
+      "Mengimplementasikan Login by Google (OAuth / SSO) serta bridging BPJS, PCare, dan SATUSEHAT.",
+    ],
+    tech: ["Laravel", "Vue.js", "RESTful API", "Google OAuth"],
   },
   {
     period: "Jul 2024 – Mar 2025",
     role: "Backend Developer",
     company: "PT Nongki Kreasi Bangsa",
-    body: "Migrasi PHP ke Spring Boot, CI/CD GitLab (rilis ~40% lebih cepat), integrasi Midtrans, dashboard untuk 100+ pengguna.",
+    points: [
+      "Memigrasikan layanan dari PHP ke Java/Spring Boot untuk meningkatkan skalabilitas dan maintainability.",
+      "Menerapkan CI/CD dengan GitLab CI yang mempercepat rilis fitur hingga sekitar 40%, serta mengintegrasikan Midtrans Payment Gateway.",
+      "Mengembangkan dashboard performa untuk 100+ pengguna aktif dan RESTful API dengan JWT/OAuth yang didokumentasikan di Swagger.",
+    ],
+    tech: ["Spring Boot", "GitLab CI", "Midtrans", "Swagger"],
   },
   {
     period: "Jul 2022 – Jul 2024",
     role: "Backend Developer",
     company: "Rakryan",
-    body: "Aplikasi web dan REST API Laravel, code review, unit & integration testing, deployment production.",
+    points: [
+      "Mengembangkan aplikasi web dan RESTful API dengan Laravel, termasuk autentikasi JWT/OAuth.",
+      "Merancang struktur database dengan ERD, melakukan code review, serta menerapkan unit dan integration testing.",
+      "Mengelola deployment, pembaruan fitur, dan security patch di staging dan production dengan Clean Architecture dalam Agile Scrum.",
+    ],
+    tech: ["Laravel", "JWT / OAuth", "Testing", "Agile Scrum"],
   },
   {
     period: "Feb – Agu 2019",
     role: "Magang IT Support",
     company: "Alfath Teknologi Kreatif",
-    body: "REST API CodeIgniter, prototype Android (Kotlin), dokumentasi teknis.",
+    points: [
+      "Membantu integrasi RESTful API dengan CodeIgniter 3 dan autentikasi berbasis JWT.",
+      "Mengembangkan prototype aplikasi Android (Kotlin) untuk sistem pelayanan kesehatan dan terlibat dalam pengembangan ERP.",
+      "Menyusun dokumentasi teknis, ERD, dan timeline proyek bersama tim developer.",
+    ],
+    tech: ["CodeIgniter", "Kotlin", "JWT"],
   },
 ];
 
@@ -541,7 +562,7 @@ export default function Home() {
                 <div>
                   <div className="font-display font-bold">S1 Teknik Informatika</div>
                   <div className="text-sm leading-relaxed text-muted">
-                    UIN Maulana Malik Ibrahim Malang · 2016–2023
+                    Universitas Islam Negeri Maulana Malik Ibrahim Malang · 2016–2023
                   </div>
                 </div>
               </div>
@@ -562,7 +583,24 @@ export default function Home() {
                     <h3 className="mt-1 font-display text-xl font-bold">
                       {e.role} <span className="text-accent">· {e.company}</span>
                     </h3>
-                    <p className="mt-2 leading-relaxed text-body">{e.body}</p>
+                    <ul className="mt-3 flex flex-col gap-2">
+                      {e.points.map((pt) => (
+                        <li key={pt} className="flex gap-3 text-[15px] leading-relaxed text-body">
+                          <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-accent/60" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {e.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-md bg-chip px-2 py-1 text-xs font-medium text-accent"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </li>
               ))}
